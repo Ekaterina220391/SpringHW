@@ -1,5 +1,4 @@
 package org.skypro.skyshop.controller;
-import org.skypro.skyshop.controller.ShopController;
 import org.skypro.skyshop.model.model.search.SearchResult;
 import org.skypro.skyshop.service.SearchService;
 import org.springframework.beans.factory.annotation.Autowired;

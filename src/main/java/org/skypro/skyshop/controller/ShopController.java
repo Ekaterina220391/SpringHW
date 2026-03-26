@@ -11,7 +11,7 @@ import org.skypro.skyshop.model.product.*;
 import org.skypro.skyshop.model.article.Article;
 import java.util.Collection;
 
-@RestController  // ← JSON API!
+@RestController
 public class ShopController {
 
     private final StorageService storage;
@@ -21,12 +21,12 @@ public class ShopController {
         this.storage = storage;
     }
 
-    @GetMapping("/products")  // ← localhost:8080/products
+    @GetMapping("/products")
     public Collection<Product> getAllProducts() {
         return storage.getAllProducts();
     }
 
-    @GetMapping("/articles")  // ← localhost:8080/articles
+    @GetMapping("/articles")
     public Collection<Article> getAllArticles() {
         return storage.getAllArticles();
     }

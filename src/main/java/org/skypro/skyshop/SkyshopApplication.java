@@ -13,7 +13,7 @@ public class SkyshopApplication {
         SpringApplication.run(SkyshopApplication.class, args);
     }
 
-    // @Bean ВНЕ main()!
+
     @Bean
     CommandLineRunner testStorage(StorageService storage) {
         return args -> {

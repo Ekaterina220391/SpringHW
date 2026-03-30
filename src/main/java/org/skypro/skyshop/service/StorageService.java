@@ -23,13 +23,13 @@ public class StorageService {
     public StorageService() {
         this.products = new HashMap<>();
         this.articles = new HashMap<>();
-        initData();  // ← заполняем тестовыми!
+        initData();
     }
 
     private void initData() {
-        // Тестовые данные из твоего main!
 
-        // Продукты
+
+
         UUID хлебId = UUID.randomUUID();
         products.put(хлебId, new SimpleProduct(хлебId, "Хлеб", 50));
 
@@ -47,7 +47,7 @@ public class StorageService {
         articles.put(хлебСтатьяId, new Article(хлебСтатьяId, "Хлебушек", "Свежий хлеб"));
     }
 
-    // Геттеры коллекций
+
     public Collection<Product> getAllProducts() {
         return products.values();
     }

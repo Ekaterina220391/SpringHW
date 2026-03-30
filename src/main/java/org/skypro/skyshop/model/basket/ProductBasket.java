@@ -1,63 +1,19 @@
 package org.skypro.skyshop.model.basket;
 
-import org.skypro.skyshop.model.product.Product;
-
+import org.springframework.stereotype.Component;
+import org.springframework.web.context.annotation.SessionScope;
 import java.util.*;
 
+@Component
+@SessionScope
 public class ProductBasket {
-    private Map<String, List<Product>> products = new HashMap<>();
+    private final Map<UUID, Integer> products = new HashMap<>();
 
-    public void add(Product product) {
-        products.computeIfAbsent(product.getName(), k -> new ArrayList<>())
-                .add(product);
+    public void addProduct(UUID id) {
+        products.merge(id, 1, Integer::sum);
     }
 
-    public List<Product> getByName(String name) {
-        return products.getOrDefault(name, new ArrayList<>());
-    }
-
-    public List<Product> removeByName(String name) {
-        List<Product> removed = products.remove(name);
-        return removed != null ? removed : new ArrayList<>();
-    }
-
-    public boolean contains(String name) {
-        return products.containsKey(name);
-    }
-
-    public void clear() {
-        products.clear();
-    }
-
-    // ✅ ИСПРАВЛЕН: mapToInt + sum
-    public int getTotalCost() {
-        return products.values().stream()
-                .flatMap(Collection::stream)
-                .mapToInt(Product::getPrice)
-                .sum();
-    }
-
-
-    private boolean isSpecialProduct(Product p) {
-        return p.getName().startsWith("Special") || p.getPrice() > 500;
-    }
-
-
-    public void print() {
-        products.values().stream()
-                .flatMap(Collection::stream)
-                .forEach(product -> System.out.println(product));
-
-        System.out.println("Special products count: " + getSpecialCount());
-    }
-
-
-    private long getSpecialCount() {
-        return products.values().stream()
-                .flatMap(Collection::stream)
-                .filter(this::isSpecialProduct)
-                .count();
+    public Map<UUID, Integer> getProducts() {
+        return Collections.unmodifiableMap(products);
     }
 }
-
-

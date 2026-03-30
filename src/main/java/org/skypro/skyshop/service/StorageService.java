@@ -61,4 +61,7 @@ public class StorageService {
         all.addAll((Collection<? extends Searchable>) getAllArticles());
         return all;
     }
+    public Optional<Product> getProductById(UUID id) {
+        return Optional.ofNullable(products.get(id));
+    }
 }
